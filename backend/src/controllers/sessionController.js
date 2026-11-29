@@ -1,5 +1,6 @@
 import { chatClient, streamClient } from "../lib/stream.js";
 import Session from "../models/Session.js";
+import { ENV } from "../lib/env.js";
 
 export async function createSession(req, res) {
   let session;
@@ -73,7 +74,7 @@ export async function createSession(req, res) {
 }
 
 function ENV_STREAM_CONFIGURED() {
-  return Boolean(process.env.STREAM_API_KEY && process.env.STREAM_API_SECRET);
+  return Boolean(ENV.STREAM_API_KEY && ENV.STREAM_API_SECRET);
 }
 
 export async function getActiveSessions(_, res) {
